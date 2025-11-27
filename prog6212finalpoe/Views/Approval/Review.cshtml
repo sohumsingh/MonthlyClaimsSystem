@@ -1,0 +1,129 @@
+﻿@model prog6212finalpoe.Models.Claims
+
+@{
+    ViewBag.Title = "Review Claim";
+}
+
+<h1>Review Claim</h1>
+
+<style>
+    body {
+        background-color: #f4f4f9; /* Light gray background for a clean look */
+        font-family: Arial, sans-serif;
+        color: #333; /* Dark text for readability */
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        color: #333; /* Match body text color */
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .container {
+        background-color: #fff; /* Plain white background */
+        padding: 20px;
+        border-radius: 8px;
+        width: 90%;
+        max-width: 800px;
+        margin: 20px auto; /* Center the container with spacing */
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for separation */
+        box-sizing: border-box;
+    }
+
+        .container h3 {
+            color: #007bff; /* Blue section heading for contrast */
+            margin-bottom: 20px;
+        }
+
+        .container p {
+            color: #555; /* Medium-dark text color for paragraphs */
+            margin-bottom: 10px;
+        }
+
+            .container p strong {
+                color: #333; /* Dark text for strong emphasis */
+            }
+
+        .container a {
+            color: #007bff; /* Blue for links */
+            text-decoration: none;
+        }
+
+            .container a:hover {
+                text-decoration: underline;
+            }
+
+    .btn-success {
+        background-color: #007bff; /* Blue button color */
+        border-color: #007bff;
+        color: #fff; /* White text */
+    }
+
+        .btn-success:hover {
+            background-color: #0056b3; /* Darker blue for hover */
+            border-color: #004085;
+        }
+
+    .btn-danger {
+        background-color: #dc3545; /* Red button color */
+        border-color: #dc3545;
+        color: #fff; /* White text */
+    }
+
+        .btn-danger:hover {
+            background-color: #c82333; /* Darker red for hover */
+            border-color: #bd2130;
+        }
+
+    .btn {
+        border-radius: 5px;
+        padding: 10px 20px;
+        border: none;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+</style>
+
+<div class="container">
+    <h3>Claim Details</h3>
+    <p><strong>LecturerID:</strong> @Model.LecturerID</p>
+    <p><strong>Name:</strong> @Model.FirstName @Model.LastName</p>
+    <p><strong>Period:</strong> @Model.ClaimsPeriodStart.ToShortDateString() to @Model.ClaimsPeriodEnd.ToShortDateString()</p>
+    <p><strong>Hours Worked:</strong> @Model.HoursWorked</p>
+    <p><strong>Rate Per Hour:</strong> @Model.RatePerHour</p>
+    <p><strong>Total Amount:</strong> @Model.TotalAmount</p>
+    <p><strong>Description:</strong> @Model.DescriptionOfWork</p>
+
+    <p>
+        <strong>Document:</strong>
+        @if (!string.IsNullOrEmpty(Model.DocumentPath))
+        {
+            <a href="@Url.Content("~/uploads/" + Model.DocumentPath)" target="_blank">View Document</a>
+            <br />
+            <span><strong>Document Path:</strong> @Url.Content("~/uploads/" + Model.DocumentPath)</span>
+        }
+        else
+        {
+            <span>No Document Uploaded</span>
+        }
+    </p>
+
+    @if (ViewBag.CanEdit != false)
+    {
+        <form asp-action="ApproveConfirmed" method="post" asp-route-id="@Model.Id" style="display:inline;">
+            <button type="submit" class="btn btn-success">Approve</button>
+        </form>
+
+        <form asp-action="RejectConfirmed" method="post" asp-route-id="@Model.Id" style="display:inline;">
+            <button type="submit" class="btn btn-danger">Reject</button>
+        </form>
+    }
+    else
+    {
+        <p><strong>Status:</strong> @Model.ApprovalStatus</p>
+        <p><strong>Approved By:</strong> @Model.ApprovedBy</p>
+    }
+</div>

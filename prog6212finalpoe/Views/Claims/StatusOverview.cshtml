@@ -1,0 +1,134 @@
+﻿@model IEnumerable<prog6212finalpoe.Models.Claims>
+
+@{
+    ViewBag.Title = "Status Overview";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f9f9f9; /* Light gray background for simplicity */
+            font-family: Arial, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Page title */
+        h1 {
+            text-align: center;
+            color: #007bff; /* Bootstrap blue for branding */
+            margin: 20px 0;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        /* Table styles */
+        .table-container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 20px auto;
+            background-color: #f2f2f2; /* Light gray background for table */
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #007bff; /* Bootstrap primary color */
+            color: #fff;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd; /* Light border between cells */
+            background-color: #fff; /* White background for each cell */
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9; /* Alternating row color */
+        }
+
+        tbody tr:hover {
+            background-color: #e0e0e0; /* Highlight on hover */
+        }
+
+        .btn-link {
+            color: #007bff; /* Bootstrap blue for links */
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+            .btn-link:hover {
+                text-decoration: underline;
+                color: #0056b3; /* Darker blue on hover */
+            }
+
+        .table th, .table td {
+            color: #333; /* Ensure text is dark enough for readability */
+        }
+    </style>
+</head>
+<body>
+    <h1>Status Overview</h1>
+
+    <div class="table-container">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Lecturer ID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Claim Period</th>
+                    <th>Hours Worked</th>
+                    <th>Rate Per Hour</th>
+                    <th>Total Amount</th>
+                    <th>Description</th>
+                    <th>Document</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var claim in Model)
+                {
+                    <tr>
+                        <td>@claim.LecturerID</td>
+                        <td>@claim.FirstName</td>
+                        <td>@claim.LastName</td>
+                        <td>@claim.ClaimsPeriodStart.ToShortDateString() - @claim.ClaimsPeriodEnd.ToShortDateString()</td>
+                        <td>@claim.HoursWorked</td>
+                        <td>@claim.RatePerHour.ToString("C")</td>
+                        <td>@claim.TotalAmount.ToString("C")</td>
+                        <td>@claim.DescriptionOfWork</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(claim.DocumentPath))
+                            {
+                                var fileName = System.IO.Path.GetFileName(claim.DocumentPath);
+                                <a href="@Url.Content("~/uploads/" + claim.DocumentPath)" target="_blank" class="btn-link">@fileName</a>
+                            }
+                            else
+                            {
+                                <span>No Document</span>
+                            }
+                        </td>
+                        <td>@claim.ApprovalStatus</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

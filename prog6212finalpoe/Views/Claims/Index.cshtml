@@ -1,0 +1,129 @@
+﻿@model IEnumerable<prog6212finalpoe.Models.Claims>
+
+@{
+    ViewBag.Title = "Claims List";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f9f9f9; /* Light neutral background */
+            font-family: Arial, sans-serif;
+            color: #333; /* Dark text for readability */
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 20px 0;
+            color: #007bff; /* Bootstrap primary blue */
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .table-container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 20px auto;
+            background-color: #fff; /* Plain white container */
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .table th {
+                background-color: #007bff; /* Bootstrap primary color for header */
+                color: #fff; /* White text for headers */
+                padding: 10px;
+                text-align: center;
+            }
+
+            .table td {
+                padding: 10px;
+                text-align: center;
+                border-bottom: 1px solid #ddd; /* Light border for rows */
+            }
+
+            .table tr:hover {
+                background-color: #f1f1f1; /* Highlight row on hover */
+            }
+
+        .btn-info {
+            background-color: #007bff; /* Bootstrap info color */
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            text-decoration: none;
+        }
+
+            .btn-info:hover {
+                background-color: #0056b3; /* Darker blue for hover */
+            }
+    </style>
+</head>
+<body>
+    <h1>Claims List</h1>
+
+    <div class="table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Lecturer ID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Claim Period</th>
+                    <th>Hours Worked</th>
+                    <th>Rate Per Hour</th>
+                    <th>Total Amount</th>
+                    <th>Description</th>
+                    <th>Document</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var claim in Model)
+                {
+                    <tr>
+                        <td>@claim.LecturerID</td>
+                        <td>@claim.FirstName</td>
+                        <td>@claim.LastName</td>
+                        <td>@claim.ClaimsPeriodStart.ToShortDateString() - @claim.ClaimsPeriodEnd.ToShortDateString()</td>
+                        <td>@claim.HoursWorked</td>
+                        <td>@claim.RatePerHour</td>
+                        <td>@claim.TotalAmount</td>
+                        <td>@claim.DescriptionOfWork</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(claim.DocumentPath))
+                            {
+                                <a href="@Url.Content("~/uploads/" + claim.DocumentPath)" target="_blank">View Document</a>
+                            }
+                            else
+                            {
+                                <span>No Document</span>
+                            }
+                        </td>
+                        <td>@claim.ApprovalStatus</td>
+                        <td>
+                            <a asp-controller="Approval" asp-action="Review" asp-route-id="@claim.Id" class="btn btn-info">Review</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

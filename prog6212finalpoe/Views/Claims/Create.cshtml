@@ -1,0 +1,162 @@
+﻿@model prog6212finalpoe.Models.Claims
+
+@{
+    ViewBag.Title = "Create Claim";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            background-color: #f9f9f9; /* Light neutral background */
+            font-family: Arial, sans-serif;
+            color: #333; /* Dark text for readability */
+            margin: 0;
+            padding: 0;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #fff; /* Plain white form background */
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #007bff; /* Bootstrap primary blue */
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-control {
+            border-radius: 5px;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+            font-weight: bold;
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+            .btn-primary:hover {
+                background-color: #0056b3;
+                border-color: #004085;
+            }
+
+        .text-danger {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Create Claim</h1>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success" role="alert">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <div class="form-group">
+                <label asp-for="LecturerID" class="control-label"></label>
+                <input asp-for="LecturerID" class="form-control" />
+                <span asp-validation-for="LecturerID" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="FirstName" class="control-label"></label>
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="LastName" class="control-label"></label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ClaimsPeriodStart" class="control-label"></label>
+                <input asp-for="ClaimsPeriodStart" class="form-control" type="date" />
+                <span asp-validation-for="ClaimsPeriodStart" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ClaimsPeriodEnd" class="control-label"></label>
+                <input asp-for="ClaimsPeriodEnd" class="form-control" type="date" />
+                <span asp-validation-for="ClaimsPeriodEnd" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="HoursWorked" class="control-label"></label>
+                <input asp-for="HoursWorked" id="HoursWorked" class="form-control" />
+                <span asp-validation-for="HoursWorked" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="RatePerHour" class="control-label"></label>
+                <input asp-for="RatePerHour" id="RatePerHour" class="form-control" />
+                <span asp-validation-for="RatePerHour" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label">Total Amount</label>
+                <input type="text" id="TotalAmount" class="form-control" disabled />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DescriptionOfWork" class="control-label"></label>
+                <textarea asp-for="DescriptionOfWork" class="form-control"></textarea>
+                <span asp-validation-for="DescriptionOfWork" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DocumentPath" class="control-label"></label>
+                <input type="file" name="documentFile" class="form-control" />
+                <span asp-validation-for="DocumentPath" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            function calculateTotalAmount() {
+                var hoursWorked = parseFloat($('#HoursWorked').val());
+                var ratePerHour = parseFloat($('#RatePerHour').val());
+
+                if (!isNaN(hoursWorked) && !isNaN(ratePerHour)) {
+                    var totalAmount = hoursWorked * ratePerHour;
+                    $('#TotalAmount').val(totalAmount.toFixed(2));
+                } else {
+                    $('#TotalAmount').val('');
+                }
+            }
+
+            $('#HoursWorked, #RatePerHour').on('input', calculateTotalAmount);
+        });
+    </script>
+</body>
+</html>
